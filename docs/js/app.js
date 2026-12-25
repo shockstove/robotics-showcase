@@ -2,39 +2,11 @@
   const galleryRoot = document.getElementById("gallery-root");
   const filterTabs = document.getElementById("filter-tabs");
   const searchInput = document.getElementById("search-input");
-  const statDemos = document.getElementById("stat-demos");
-  const statCategories = document.getElementById("stat-categories");
-
-  // Modal elements
-  const modal = document.getElementById("video-modal");
-  const modalClose = document.getElementById("modal-close");
-  const modalTitle = document.getElementById("modal-title");
-  const modalCategory = document.getElementById("modal-category");
-  const modalDesc = document.getElementById("modal-description");
-  const modalPromptBox = document.getElementById("modal-prompt-box");
-  const modalPromptText = document.getElementById("modal-prompt-text");
-  const modalTags = document.getElementById("modal-tags");
-  const modalStage = document.getElementById("modal-stage");
-  const primaryVideo = document.getElementById("modal-video-primary");
-  const secondaryVideo = document.getElementById("modal-video-secondary");
-  const primaryPaneLabel = document.getElementById("primary-pane-label");
-  const secondaryPane = document.getElementById("secondary-pane");
-  const secondaryPaneLabel = document.getElementById("secondary-pane-label");
-  const speedButtons = Array.from(document.querySelectorAll(".speed-btn"));
 
   let catalog = { categories: [], videos: [] };
   let activeCategory = "all";
   let searchQuery = "";
-  let currentPlaybackRate = 1;
   let videoObserver = null;
-
-  function formatDuration(sec) {
-    if (!sec || isNaN(sec)) return "";
-    const s = Math.round(sec);
-    const m = Math.floor(s / 60);
-    const rem = s % 60;
-    return `${m}:${rem < 10 ? "0" : ""}${rem}`;
-  }
 
   async function init() {
     try {
@@ -50,9 +22,6 @@
         document.getElementById("site-subtitle").innerHTML = catalog.siteSubtitle;
       }
 
-      statDemos.textContent = catalog.videos.length;
-      statCategories.textContent = catalog.categories.length;
-
       renderTabs();
       renderGallery();
       bindEvents();
@@ -63,11 +32,11 @@
 
   function renderTabs() {
     const allCount = catalog.videos.length;
-    let html = `<button class="filter-tab active" data-category="all" role="tab" aria-selected="true">All Demos<span class="tab-count">${allCount}</span></button>`;
+    let html = `<button class="filter-tab active" data-category="all" role="tab" aria-selected="true">All<span class="tab-count">${allCount}</span></button>`;
     for (const cat of catalog.categories) {
       const count = catalog.videos.filter((v) => v.category === cat.id).length;
       if (count === 0) continue;
-      html += `<button class="filter-tab" data-category="${cat.id}" role="tab" aria-selected="false">${cat.shortTitle || cat.title}<span class="tab-count">${count}</span></button>`;
+      html += `<button class="filter-tab" data-category="${cat.id}" role="tab" aria-selected="false">${escapeHtml(cat.shortTitle || cat.title)}<span class="tab-count">${count}</span></button>`;
     }
     filterTabs.innerHTML = html;
   }
@@ -78,75 +47,54 @@
     }
     if (!searchQuery) return true;
     const q = searchQuery.toLowerCase();
-    const hay = [
-      video.title,
-      video.description,
-      video.embodiment,
-      video.paradigm,
-      video.prompt || "",
-      ...(video.tags || []),
-    ]
-      .join(" ")
-      .toLowerCase();
-    return hay.includes(q);
+    return `${video.title} ${video.description} ${video.speedBadge || ""}`
+      .toLowerCase()
+      .includes(q);
   }
 
   function renderGallery() {
     const filtered = catalog.videos.filter(matchesFilter);
     if (filtered.length === 0) {
-      galleryRoot.innerHTML = `<div class="empty-state">No demonstrations match your current filter.</div>`;
+      galleryRoot.innerHTML = `<div class="empty-state">No matching demonstrations.</div>`;
       return;
     }
 
-    const sectionsHtml = catalog.categories
+    galleryRoot.innerHTML = catalog.categories
       .map((cat) => {
         const items = filtered.filter((v) => v.category === cat.id);
         if (items.length === 0) return "";
-        const cardsHtml = items.map((v) => renderCard(v)).join("");
+        // Use 3-column grid for sections with 3 or 6 items (like PCGA), 2-column for 2 or 4 items so every block forms a neat filled rectangle!
+        const matrixClass = items.length % 3 === 0 ? "video-matrix cols-3" : "video-matrix";
         return `
-          <section class="category-section" data-section="${cat.id}">
-            <div class="section-header">
-              <div class="section-title-wrap">
-                <h2>${cat.title}</h2>
-                <p class="section-desc">${cat.description}</p>
-              </div>
-              <span class="section-count-badge">${items.length} ${items.length === 1 ? "Demo" : "Demos"}</span>
+          <section class="category-block" data-section="${cat.id}">
+            <div class="block-header">
+              <h2>${escapeHtml(cat.title)}</h2>
+              <p class="block-desc">${escapeHtml(cat.description)}</p>
             </div>
-            <div class="video-grid">
-              ${cardsHtml}
+            <div class="${matrixClass}">
+              ${items.map(renderVideoItem).join("")}
             </div>
           </section>
         `;
       })
       .join("");
 
-    galleryRoot.innerHTML = sectionsHtml;
-    attachCardInteractions();
+    attachVideoLifecycle();
   }
 
-  function renderCard(v) {
-    const durBadge = v.duration ? `<span class="badge-chip">${formatDuration(v.duration)}</span>` : "";
-    const leftBadges = [];
-    if (v.speedBadge) {
-      leftBadges.push(`<span class="badge-chip accent-chip">${v.speedBadge}</span>`);
-    }
-    if (v.secondarySrc) {
-      leftBadges.push(`<span class="badge-chip accent-chip">Dual-Cam Sync</span>`);
-    }
-
-    const promptHtml = v.prompt
-      ? `<div class="card-prompt" title="${escapeAttr(v.prompt)}">&ldquo;${escapeHtml(v.prompt)}&rdquo;</div>`
-      : "";
-
+  function renderVideoItem(v) {
     const pipHtml = v.secondarySrc
-      ? `<video class="card-pip-video" data-src="${v.secondarySrc}" poster="${v.secondaryPoster || ""}" autoplay muted loop playsinline webkit-playsinline preload="none"></video>`
+      ? `<video class="pip-video" data-src="${v.secondarySrc}" poster="${v.secondaryPoster || ""}" muted loop playsinline webkit-playsinline preload="none"></video>`
+      : "";
+    const speedHtml = v.speedBadge
+      ? `<span class="item-speed">${escapeHtml(v.speedBadge)}</span>`
       : "";
 
     return `
-      <article class="video-card" data-id="${v.id}" tabindex="0" role="button" aria-label="Expand ${escapeAttr(v.title)}">
-        <div class="card-media">
+      <div class="video-item" data-id="${v.id}">
+        <div class="video-frame">
           <video
-            class="card-video"
+            class="main-video"
             data-src="${v.src}"
             poster="${v.poster}"
             autoplay
@@ -157,176 +105,101 @@
             preload="none"
           ></video>
           ${pipHtml}
-          <div class="media-badges-top">
-            <div style="display:flex;gap:6px;">${leftBadges.join("")}</div>
-            <div>${durBadge}</div>
-          </div>
-          <div class="expand-overlay" aria-hidden="true">
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5"/>
-            </svg>
-            <span>${v.secondarySrc ? "Dual-View" : "Expand"}</span>
-          </div>
         </div>
-        <div class="card-body">
-          <div class="card-meta-row">
-            <span class="embodiment-tag">${escapeHtml(v.embodiment)}</span>
-            <span class="paradigm-tag">${escapeHtml(v.paradigm)}</span>
+        <div class="item-caption">
+          <div class="caption-top">
+            <h3 class="item-title">${escapeHtml(v.title)}</h3>
+            ${speedHtml}
           </div>
-          <h3 class="card-title">${escapeHtml(v.title)}</h3>
-          <p class="card-desc">${escapeHtml(v.description)}</p>
-          ${promptHtml}
+          <p class="item-sub">${escapeHtml(v.description)}</p>
         </div>
-      </article>
+      </div>
     `;
   }
 
-  function startInlineVideo(vid, rate) {
+  function startVideo(vid) {
     if (!vid) return;
     if (!vid.getAttribute("src")) {
       vid.setAttribute("src", vid.getAttribute("data-src"));
     }
     vid.muted = true;
     vid.defaultMuted = true;
-    vid.playbackRate = rate || 1;
     const p = vid.play();
     if (p && typeof p.catch === "function") {
       p.catch(() => {});
     }
   }
 
-  function attachCardInteractions() {
+  function attachVideoLifecycle() {
     if (videoObserver) {
       videoObserver.disconnect();
       videoObserver = null;
     }
 
-    const cards = Array.from(galleryRoot.querySelectorAll(".video-card"));
+    const items = Array.from(galleryRoot.querySelectorAll(".video-item"));
 
     if ("IntersectionObserver" in window) {
       videoObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            const card = entry.target;
-            const vid = card.querySelector("video.card-video");
-            const pip = card.querySelector("video.card-pip-video");
-            if (!vid) return;
-            const id = card.getAttribute("data-id");
-            const item = catalog.videos.find((v) => v.id === id);
-            const rate = item && item.defaultPlaybackRate ? item.defaultPlaybackRate : 1;
+            const el = entry.target;
+            const mainVid = el.querySelector("video.main-video");
+            const pipVid = el.querySelector("video.pip-video");
+            if (!mainVid) return;
 
             if (entry.isIntersecting) {
-              startInlineVideo(vid, rate);
-              if (pip) startInlineVideo(pip, rate);
-            } else if (vid.getAttribute("src")) {
-              vid.pause();
-              if (pip) pip.pause();
+              startVideo(mainVid);
+              if (pipVid) startVideo(pipVid);
+            } else if (mainVid.getAttribute("src")) {
+              mainVid.pause();
+              if (pipVid) pipVid.pause();
             }
           });
         },
         {
-          // Pre-start playback 650px before entering the viewport so every visible video is already playing smoothly
           rootMargin: "650px 0px 650px 0px",
           threshold: 0.01,
         }
       );
     }
 
-    cards.forEach((card, idx) => {
-      const vid = card.querySelector("video.card-video");
-      const pip = card.querySelector("video.card-pip-video");
-      const id = card.getAttribute("data-id");
-      const item = catalog.videos.find((v) => v.id === id);
-      const rate = item && item.defaultPlaybackRate ? item.defaultPlaybackRate : 1;
+    items.forEach((el, idx) => {
+      const mainVid = el.querySelector("video.main-video");
+      const pipVid = el.querySelector("video.pip-video");
+      const frame = el.querySelector(".video-frame");
 
-      // Immediately kick off the top cards on initial load without waiting a frame
+      // Show native scrubbable progress bar & playback controls strictly on hover/touch
+      frame.addEventListener("mouseenter", () => {
+        mainVid.setAttribute("controls", "controls");
+      });
+      frame.addEventListener("mouseleave", () => {
+        mainVid.removeAttribute("controls");
+      });
+      frame.addEventListener("touchstart", () => {
+        mainVid.setAttribute("controls", "controls");
+      }, { passive: true });
+
+      // Keep optional PiP secondary camera synchronized when user scrubs or pauses main video
+      if (pipVid) {
+        mainVid.addEventListener("play", () => pipVid.play().catch(() => {}));
+        mainVid.addEventListener("pause", () => pipVid.pause());
+        mainVid.addEventListener("ratechange", () => {
+          pipVid.playbackRate = mainVid.playbackRate;
+        });
+        mainVid.addEventListener("seeking", () => {
+          if (Math.abs(pipVid.currentTime - mainVid.currentTime) > 0.08) {
+            pipVid.currentTime = mainVid.currentTime;
+          }
+        });
+      }
+
       if (idx < 6 || !videoObserver) {
-        startInlineVideo(vid, rate);
-        if (pip) startInlineVideo(pip, rate);
+        startVideo(mainVid);
+        if (pipVid) startVideo(pipVid);
       }
       if (videoObserver) {
-        videoObserver.observe(card);
+        videoObserver.observe(el);
       }
-
-      card.addEventListener("click", () => openModal(item));
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openModal(item);
-        }
-      });
-    });
-  }
-
-  function openModal(item) {
-    if (!item) return;
-    const cat = catalog.categories.find((c) => c.id === item.category);
-    modalCategory.textContent = cat ? cat.title : item.category;
-    modalTitle.textContent = item.title;
-    modalDesc.textContent = item.description;
-
-    if (item.prompt) {
-      modalPromptBox.hidden = false;
-      modalPromptText.textContent = item.prompt;
-    } else {
-      modalPromptBox.hidden = true;
-    }
-
-    const pills = [item.embodiment, item.paradigm, ...(item.tags || [])].filter(Boolean);
-    modalTags.innerHTML = pills.map((t) => `<span class="modal-tag-pill">${escapeHtml(t)}</span>`).join("");
-
-    // Configure primary & optional synchronized secondary camera view
-    primaryVideo.src = item.src;
-    primaryVideo.poster = item.poster || "";
-
-    if (item.secondarySrc) {
-      modalStage.classList.add("dual-view");
-      secondaryPane.hidden = false;
-      primaryPaneLabel.hidden = false;
-      primaryPaneLabel.textContent = item.primaryLabel || "Third-Person Camera";
-      secondaryPaneLabel.textContent = item.secondaryLabel || "Egocentric Head Camera";
-      secondaryVideo.src = item.secondarySrc;
-      secondaryVideo.poster = item.secondaryPoster || "";
-    } else {
-      modalStage.classList.remove("dual-view");
-      secondaryPane.hidden = true;
-      primaryPaneLabel.hidden = true;
-      secondaryVideo.removeAttribute("src");
-      secondaryVideo.load();
-    }
-
-    const initRate = item.defaultPlaybackRate || 1;
-    setPlaybackRate(initRate);
-
-    modal.hidden = false;
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-
-    primaryVideo.play().catch(() => {});
-    if (item.secondarySrc) {
-      secondaryVideo.play().catch(() => {});
-    }
-  }
-
-  function closeModal() {
-    primaryVideo.pause();
-    secondaryVideo.pause();
-    primaryVideo.removeAttribute("src");
-    secondaryVideo.removeAttribute("src");
-    primaryVideo.load();
-    secondaryVideo.load();
-    modal.hidden = true;
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  }
-
-  function setPlaybackRate(rate) {
-    currentPlaybackRate = rate;
-    primaryVideo.playbackRate = rate;
-    secondaryVideo.playbackRate = rate;
-    speedButtons.forEach((btn) => {
-      const r = parseFloat(btn.getAttribute("data-rate"));
-      btn.classList.toggle("active", Math.abs(r - rate) < 0.01);
     });
   }
 
@@ -347,36 +220,6 @@
       searchQuery = e.target.value.trim();
       renderGallery();
     });
-
-    modalClose.addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.hidden) closeModal();
-    });
-
-    speedButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setPlaybackRate(parseFloat(btn.getAttribute("data-rate")));
-      });
-    });
-
-    // Synchronize dual-camera playback
-    primaryVideo.addEventListener("play", () => {
-      if (!secondaryPane.hidden) {
-        secondaryVideo.playbackRate = currentPlaybackRate;
-        secondaryVideo.play().catch(() => {});
-      }
-    });
-    primaryVideo.addEventListener("pause", () => {
-      if (!secondaryPane.hidden) secondaryVideo.pause();
-    });
-    primaryVideo.addEventListener("seeking", () => {
-      if (!secondaryPane.hidden && Math.abs(secondaryVideo.currentTime - primaryVideo.currentTime) > 0.08) {
-        secondaryVideo.currentTime = primaryVideo.currentTime;
-      }
-    });
   }
 
   function escapeHtml(str) {
@@ -385,10 +228,6 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
-  }
-
-  function escapeAttr(str) {
-    return escapeHtml(str).replace(/'/g, "&#39;");
   }
 
   init();

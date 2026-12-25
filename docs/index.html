@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Real-World Robotic Manipulation &amp; Control Showcase</title>
-  <meta name="description" content="Curated real-world physical robot demonstrations across bimanual long-horizon manipulation, manipulation primitives, teleoperation, SkyDive digital-twin control, and wheeled mobile manipulation." />
+  <title>Real-World Robotic Manipulation &amp; Control</title>
+  <meta name="description" content="Physical robot demonstrations across bimanual manipulation, teleoperation, SkyDive digital-twin control, and wheeled mobile manipulation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
@@ -13,40 +13,24 @@
 <body>
   <header class="hero">
     <div class="container hero-inner">
-      <div class="eyebrow">Physical Robot Execution Gallery</div>
+      <div class="eyebrow">Real-Robot Showcase</div>
       <h1 id="site-title">Real-World Robotic Manipulation &amp; Control</h1>
       <p class="subtitle" id="site-subtitle">
-        A curated collection of physical robot rollouts spanning autonomous bimanual long-horizon policies, manipulation primitives, precision teleoperation, <strong>SkyDive</strong> interactive digital-twin control, and wheeled mobile manipulation.
+        Physical robot demonstrations across long-horizon bimanual policies, manipulation primitives, teleoperation, <strong>SkyDive</strong> digital-twin control, and wheeled mobile manipulation.
       </p>
-      <div class="hero-stats" id="hero-stats">
-        <div class="stat-pill">
-          <span class="stat-num" id="stat-demos">--</span>
-          <span class="stat-label">Real-Robot Demos</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-num" id="stat-categories">5</span>
-          <span class="stat-label">System Paradigms</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-num">100%</span>
-          <span class="stat-label">Physical Hardware</span>
-        </div>
-      </div>
     </div>
   </header>
 
-  <nav class="filter-bar" aria-label="Category filter">
+  <nav class="filter-bar" aria-label="Section navigation">
     <div class="container filter-inner">
       <div class="filter-tabs" id="filter-tabs" role="tablist">
-        <button class="filter-tab active" data-category="all" role="tab" aria-selected="true">All Demos</button>
+        <button class="filter-tab active" data-category="all" role="tab" aria-selected="true">All</button>
       </div>
-      <div class="filter-controls">
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M14.2 14.2L17.5 17.5M16 9.25C16 12.9779 12.9779 16 9.25 16C5.52208 16 2.5 12.9779 2.5 9.25C2.5 5.52208 5.52208 2.5 9.25 2.5C12.9779 2.5 16 5.52208 16 9.25Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-          <input type="search" id="search-input" placeholder="Filter tasks, embodiments, skills..." aria-label="Search demonstrations" />
-        </div>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M14.2 14.2L17.5 17.5M16 9.25C16 12.9779 12.9779 16 9.25 16C5.52208 16 2.5 12.9779 2.5 9.25C2.5 5.52208 5.52208 2.5 9.25 2.5C12.9779 2.5 16 5.52208 16 9.25Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="search-input" placeholder="Search tasks..." aria-label="Search tasks" />
       </div>
     </div>
   </nav>
@@ -56,52 +40,10 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>All demonstrations were executed on physical robot hardware and play automatically inline. Click any card for theatre view and multi-rate playback controls.</p>
+    <div class="container">
+      <p>All demonstrations play automatically on physical robot footage. Hover any video to scrub the timeline or toggle fullscreen.</p>
     </div>
   </footer>
-
-  <!-- Cinema & Dual-View Synchronized Lightbox Modal -->
-  <div class="modal-backdrop" id="video-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <span class="modal-category-badge" id="modal-category"></span>
-          <h2 id="modal-title"></h2>
-        </div>
-        <div class="modal-actions">
-          <div class="speed-group" role="group" aria-label="Playback speed">
-            <span class="speed-label">Playback:</span>
-            <button class="speed-btn" data-rate="0.5">0.5×</button>
-            <button class="speed-btn active" data-rate="1">1×</button>
-            <button class="speed-btn" data-rate="1.5">1.5×</button>
-            <button class="speed-btn" data-rate="2">2×</button>
-          </div>
-          <button class="modal-close" id="modal-close" aria-label="Close video player">&times;</button>
-        </div>
-      </div>
-
-      <div class="modal-stage" id="modal-stage">
-        <div class="video-pane primary-pane">
-          <div class="pane-label" id="primary-pane-label" hidden>Third-Person View</div>
-          <video id="modal-video-primary" controls playsinline loop preload="metadata"></video>
-        </div>
-        <div class="video-pane secondary-pane" id="secondary-pane" hidden>
-          <div class="pane-label" id="secondary-pane-label">Egocentric Head View</div>
-          <video id="modal-video-secondary" muted playsinline loop preload="metadata"></video>
-        </div>
-      </div>
-
-      <div class="modal-meta">
-        <p class="modal-description" id="modal-description"></p>
-        <div class="modal-prompt-box" id="modal-prompt-box" hidden>
-          <span class="prompt-tag">Task Instruction</span>
-          <code id="modal-prompt-text"></code>
-        </div>
-        <div class="modal-tags" id="modal-tags"></div>
-      </div>
-    </div>
-  </div>
 
   <script src="./js/app.js"></script>
 </body>
