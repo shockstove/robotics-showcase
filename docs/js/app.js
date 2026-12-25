@@ -15,11 +15,9 @@
       catalog = await res.json();
 
       if (catalog.siteTitle) {
-        document.getElementById("site-title").textContent = catalog.siteTitle;
+        const titleEl = document.getElementById("site-title");
+        if (titleEl) titleEl.textContent = catalog.siteTitle;
         document.title = catalog.siteTitle;
-      }
-      if (catalog.siteSubtitle) {
-        document.getElementById("site-subtitle").innerHTML = catalog.siteSubtitle;
       }
 
       renderTabs();
@@ -69,7 +67,6 @@
           <section class="category-block" data-section="${cat.id}">
             <div class="block-header">
               <h2>${escapeHtml(cat.title)}</h2>
-              <p class="block-desc">${escapeHtml(cat.description)}</p>
             </div>
             <div class="${matrixClass}">
               ${items.map(renderVideoItem).join("")}

@@ -39,7 +39,7 @@ body {
 .hero {
   background: #ffffff;
   border-bottom: 1px solid var(--border);
-  padding: 44px 0 36px;
+  padding: 36px 0 32px;
 }
 
 .hero-inner {
@@ -47,35 +47,13 @@ body {
   text-align: center;
 }
 
-.eyebrow {
-  display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  padding: 3px 11px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-}
-
 .hero h1 {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+  font-size: clamp(1.95rem, 3.8vw, 2.75rem);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.18;
-  margin: 0 0 12px;
-}
-
-.subtitle {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  max-width: 720px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 /* Sticky Filter Bar */
@@ -193,23 +171,17 @@ body {
 }
 
 .block-header {
-  margin-bottom: 20px;
-  padding-bottom: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 
 .block-header h2 {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.5rem;
+  font-size: 1.48rem;
   font-weight: 600;
-  margin: 0 0 4px;
-  color: var(--text-primary);
-}
-
-.block-desc {
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* Cohesive Inner Video Matrix (No separate floating card boxes) */
