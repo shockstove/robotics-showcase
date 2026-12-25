@@ -26,6 +26,7 @@
   let activeCategory = "all";
   let searchQuery = "";
   let currentPlaybackRate = 1;
+  let videoObserver = null;
 
   function formatDuration(sec) {
     if (!sec || isNaN(sec)) return "";
@@ -137,19 +138,34 @@
       ? `<div class="card-prompt" title="${escapeAttr(v.prompt)}">&ldquo;${escapeHtml(v.prompt)}&rdquo;</div>`
       : "";
 
+    const pipHtml = v.secondarySrc
+      ? `<video class="card-pip-video" data-src="${v.secondarySrc}" poster="${v.secondaryPoster || ""}" autoplay muted loop playsinline webkit-playsinline preload="none"></video>`
+      : "";
+
     return `
-      <article class="video-card" data-id="${v.id}" tabindex="0" role="button" aria-label="Play ${escapeAttr(v.title)}">
+      <article class="video-card" data-id="${v.id}" tabindex="0" role="button" aria-label="Expand ${escapeAttr(v.title)}">
         <div class="card-media">
-          <img class="card-poster" src="${v.poster}" alt="${escapeAttr(v.title)}" loading="lazy" />
-          <video class="card-preview" data-src="${v.src}" muted loop playsinline preload="none"></video>
+          <video
+            class="card-video"
+            data-src="${v.src}"
+            poster="${v.poster}"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="none"
+          ></video>
+          ${pipHtml}
           <div class="media-badges-top">
             <div style="display:flex;gap:6px;">${leftBadges.join("")}</div>
             <div>${durBadge}</div>
           </div>
-          <div class="play-overlay" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-              <path d="M4 2.5v11l9.5-5.5L4 2.5z"/>
+          <div class="expand-overlay" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2h4v4M6 14H2v-4M14 2L9.5 6.5M2 14l4.5-4.5"/>
             </svg>
+            <span>${v.secondarySrc ? "Dual-View" : "Expand"}</span>
           </div>
         </div>
         <div class="card-body">
@@ -165,30 +181,72 @@
     `;
   }
 
+  function startInlineVideo(vid, rate) {
+    if (!vid) return;
+    if (!vid.getAttribute("src")) {
+      vid.setAttribute("src", vid.getAttribute("data-src"));
+    }
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.playbackRate = rate || 1;
+    const p = vid.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {});
+    }
+  }
+
   function attachCardInteractions() {
-    const cards = galleryRoot.querySelectorAll(".video-card");
-    cards.forEach((card) => {
-      const preview = card.querySelector("video.card-preview");
+    if (videoObserver) {
+      videoObserver.disconnect();
+      videoObserver = null;
+    }
+
+    const cards = Array.from(galleryRoot.querySelectorAll(".video-card"));
+
+    if ("IntersectionObserver" in window) {
+      videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const card = entry.target;
+            const vid = card.querySelector("video.card-video");
+            const pip = card.querySelector("video.card-pip-video");
+            if (!vid) return;
+            const id = card.getAttribute("data-id");
+            const item = catalog.videos.find((v) => v.id === id);
+            const rate = item && item.defaultPlaybackRate ? item.defaultPlaybackRate : 1;
+
+            if (entry.isIntersecting) {
+              startInlineVideo(vid, rate);
+              if (pip) startInlineVideo(pip, rate);
+            } else if (vid.getAttribute("src")) {
+              vid.pause();
+              if (pip) pip.pause();
+            }
+          });
+        },
+        {
+          // Pre-start playback 650px before entering the viewport so every visible video is already playing smoothly
+          rootMargin: "650px 0px 650px 0px",
+          threshold: 0.01,
+        }
+      );
+    }
+
+    cards.forEach((card, idx) => {
+      const vid = card.querySelector("video.card-video");
+      const pip = card.querySelector("video.card-pip-video");
       const id = card.getAttribute("data-id");
       const item = catalog.videos.find((v) => v.id === id);
+      const rate = item && item.defaultPlaybackRate ? item.defaultPlaybackRate : 1;
 
-      card.addEventListener("mouseenter", () => {
-        if (!preview) return;
-        if (!preview.getAttribute("src")) {
-          preview.setAttribute("src", preview.getAttribute("data-src"));
-        }
-        preview.playbackRate = item && item.defaultPlaybackRate ? item.defaultPlaybackRate : 1;
-        const p = preview.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => card.classList.add("is-playing")).catch(() => {});
-        }
-      });
-
-      card.addEventListener("mouseleave", () => {
-        if (!preview) return;
-        card.classList.remove("is-playing");
-        preview.pause();
-      });
+      // Immediately kick off the top cards on initial load without waiting a frame
+      if (idx < 6 || !videoObserver) {
+        startInlineVideo(vid, rate);
+        if (pip) startInlineVideo(pip, rate);
+      }
+      if (videoObserver) {
+        videoObserver.observe(card);
+      }
 
       card.addEventListener("click", () => openModal(item));
       card.addEventListener("keydown", (e) => {
