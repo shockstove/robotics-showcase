@@ -1,7 +1,7 @@
 {
   "siteTitle": "Real-World Robotic Manipulation & Control",
-  "siteSubtitle": "Physical robot demonstrations across long-horizon bimanual policies, manipulation primitives, teleoperation, <strong>SkyDive</strong> digital-twin control, and wheeled mobile manipulation.",
-  "totalSizeMB": 98.18,
+  "siteSubtitle": "Physical robot demonstrations across long-horizon bimanual policies, manipulation primitives, leader-follower teleoperation, <strong>SkyDive</strong> interactive control, and <strong>GPT-6-Astra</strong> wheeled mobile manipulation.",
+  "totalSizeMB": 96.97,
   "categories": [
     {
       "id": "skillweave",
@@ -18,20 +18,20 @@
     {
       "id": "teleop",
       "shortTitle": "Teleoperation",
-      "title": "Teleoperation & Workstation Manipulation",
-      "description": "Leader-follower bimanual teleoperation and multi-camera remote coffee workstation tasks."
+      "title": "Bimanual Teleoperation",
+      "description": "Real-time leader-follower dual-arm teleoperation for deformable cloth and coordinated multi-object tasks."
     },
     {
       "id": "skydive",
       "shortTitle": "SkyDive",
-      "title": "Interactive Digital-Twin Control — SkyDive",
-      "description": "3D digital-twin target pose dragging synchronized with live dual-camera physical arm execution."
+      "title": "Interactive Digital-Twin & Workstation Control — SkyDive",
+      "description": "Web-based 3D digital-twin pose control and multi-camera remote coffee workstation manipulation."
     },
     {
       "id": "wheeled",
       "shortTitle": "Wheeled Mobile",
       "title": "Wheeled Mobile Manipulation",
-      "description": "Room-scale autonomous mobile manipulation and real-time wearable bimanual motion teleoperation."
+      "description": "Autonomous room-scale mobile manipulation powered by GPT-6-Astra and wearable bimanual motion teleoperation."
     }
   ],
   "videos": [
@@ -67,17 +67,6 @@
       "duration": 36.3,
       "sizeMB": 6.62,
       "speedBadge": "2×"
-    },
-    {
-      "id": "skillweave-vlwam-ordered",
-      "category": "skillweave",
-      "title": "Spatial-Binding Cup Uncovering",
-      "description": "Hierarchical Red → Green → Blue ordered cup lifting (VL-WAM).",
-      "src": "./assets/videos/skillweave-vlwam-ordered.mp4",
-      "poster": "./assets/posters/skillweave-vlwam-ordered.jpg",
-      "duration": 22.7,
-      "sizeMB": 1.25,
-      "speedBadge": "1×"
     },
     {
       "id": "pcga-drawer-opening",
@@ -174,28 +163,6 @@
       "speedBadge": "1×"
     },
     {
-      "id": "workstation-coffee-coaster",
-      "category": "teleop",
-      "title": "Coffee Station: Cup to Coaster",
-      "description": "Triple-camera + URDF guided cup grasp and placement.",
-      "src": "./assets/videos/workstation-coffee-coaster.mp4",
-      "poster": "./assets/posters/workstation-coffee-coaster.jpg",
-      "duration": 61.3,
-      "sizeMB": 4.62,
-      "speedBadge": "6×"
-    },
-    {
-      "id": "workstation-espresso-loading",
-      "category": "teleop",
-      "title": "Coffee Station: Espresso Spout Loading",
-      "description": "Precision cup placement beneath the espresso dispenser.",
-      "src": "./assets/videos/workstation-espresso-loading.mp4",
-      "poster": "./assets/posters/workstation-espresso-loading.jpg",
-      "duration": 75.0,
-      "sizeMB": 7.41,
-      "speedBadge": "12×"
-    },
-    {
       "id": "skydive-pepper-pick-place",
       "category": "skydive",
       "title": "Bell Pepper Pick & Place",
@@ -218,25 +185,47 @@
       "speedBadge": "3×"
     },
     {
+      "id": "workstation-coffee-coaster",
+      "category": "skydive",
+      "title": "Coffee Station: Cup to Coaster",
+      "description": "Triple-camera + URDF guided cup grasp and placement.",
+      "src": "./assets/videos/workstation-coffee-coaster.mp4",
+      "poster": "./assets/posters/workstation-coffee-coaster.jpg",
+      "duration": 61.3,
+      "sizeMB": 4.62,
+      "speedBadge": "6×"
+    },
+    {
+      "id": "workstation-espresso-loading",
+      "category": "skydive",
+      "title": "Coffee Station: Espresso Spout Loading",
+      "description": "Precision cup placement beneath the espresso dispenser.",
+      "src": "./assets/videos/workstation-espresso-loading.mp4",
+      "poster": "./assets/posters/workstation-espresso-loading.jpg",
+      "duration": 75.0,
+      "sizeMB": 7.41,
+      "speedBadge": "12×"
+    },
+    {
       "id": "wheeled-autonomous-fruit-stow",
       "category": "wheeled",
-      "title": "Floor Fruit Collection & Shelf Stowing",
-      "description": "Autonomous navigation, 4-fruit basket collection, and shelf placement.",
+      "title": "Floor Fruit Collection & Shelf Stowing (GPT-6-Astra)",
+      "description": "GPT-6-Astra driven autonomous navigation, 4-fruit basket collection, and shelf placement.",
       "src": "./assets/videos/wheeled-autonomous-fruit-stow.mp4",
       "poster": "./assets/posters/wheeled-autonomous-fruit-stow.jpg",
       "duration": 166.1,
       "sizeMB": 13.08,
-      "speedBadge": "1.5×"
+      "speedBadge": "GPT-6-Astra"
     },
     {
       "id": "wheeled-wholebody-teleop",
       "category": "wheeled",
       "title": "Wheeled Humanoid Motion Teleoperation",
       "description": "Real-time wearable bimanual trajectory tracking.",
-      "src": "./assets/videos/wheeled-wholebody-teleop.mp4",
-      "poster": "./assets/posters/wheeled-wholebody-teleop.jpg",
+      "src": "./assets/videos/wheeled-wholebody-teleop.mp4?v=2",
+      "poster": "./assets/posters/wheeled-wholebody-teleop.jpg?v=2",
       "duration": 27.8,
-      "sizeMB": 6.81,
+      "sizeMB": 6.85,
       "speedBadge": "1×"
     }
   ]
