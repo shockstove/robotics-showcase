@@ -1,0 +1,13 @@
+# Raw source video directories (keep local-only, never push 4.5GB raw footage to GitHub)
+/TeleOP/
+/其他真机/
+/双臂-PCGA-demo/
+/双臂-PCGA-实机素材/
+/双臂-SkillWeave/
+/轮式机器人-飞书下载/
+/遥操-咖啡工作站录屏/
+
+# macOS & Python ignores
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,380 @@
+{
+  "siteTitle": "Real-World Robotic Manipulation & Control",
+  "siteSubtitle": "A curated collection of physical robot demonstrations spanning autonomous bimanual long-horizon policies, manipulation primitives, precision teleoperation, <strong>SkyDive</strong> interactive digital-twin control, and wheeled mobile manipulation.",
+  "totalSizeMB": 98.18,
+  "categories": [
+    {
+      "id": "skillweave",
+      "shortTitle": "Long-Horizon (SkillWeave)",
+      "title": "Bimanual Long-Horizon Manipulation — SkillWeave",
+      "description": "Multi-stage autonomous bimanual policies executing memory-conditioned, long-horizon household and tabletop tasks."
+    },
+    {
+      "id": "pcga",
+      "shortTitle": "Bimanual Primitives (PCGA)",
+      "title": "Bimanual Manipulation Primitives — PCGA",
+      "description": "Real-robot contact-rich manipulation primitives and synchronized dual-camera (third-person + egocentric head) rollouts."
+    },
+    {
+      "id": "teleop",
+      "shortTitle": "Teleoperation",
+      "title": "Teleoperation & Workstation Manipulation",
+      "description": "High-precision bimanual leader-follower teleoperation and multi-camera remote workstation manipulation."
+    },
+    {
+      "id": "skydive",
+      "shortTitle": "SkyDive Control",
+      "title": "Interactive Digital-Twin Control — SkyDive",
+      "description": "Web-based 3D digital-twin pose dragging synchronized with live dual-camera physical robot execution."
+    },
+    {
+      "id": "wheeled",
+      "shortTitle": "Wheeled Mobile",
+      "title": "Wheeled Mobile Manipulation",
+      "description": "Autonomous room-scale mobile navigation with VLM-guided manipulation and whole-body bimanual motion teleoperation."
+    }
+  ],
+  "videos": [
+    {
+      "id": "skillweave-table-org",
+      "category": "skillweave",
+      "title": "Long-Horizon Tabletop Organization",
+      "description": "Autonomous bimanual policy sequentially clearing scattered stationery, closing storage drawers, placing objects onto mats, and stowing cups onto coasters.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Autonomous Policy",
+      "tags": [
+        "SkillWeave",
+        "Multi-Stage",
+        "Deformable & Rigid"
+      ],
+      "src": "./assets/videos/skillweave-table-org.mp4",
+      "poster": "./assets/posters/skillweave-table-org.jpg",
+      "duration": 51.3,
+      "sizeMB": 9.43,
+      "speedBadge": "2× Speed",
+      "prompt": "Organize the cluttered tabletop by stowing items into the drawer, mat, and coaster."
+    },
+    {
+      "id": "skillweave-cup-memory",
+      "category": "skillweave",
+      "title": "Memory-Guided Cup Covering & Ordered Uncovering",
+      "description": "Bimanual robot covers colored blocks from left to right, retains spatial-color bindings in memory, and uncovers the cups in a specified color sequence.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Memory-Guided Policy",
+      "tags": [
+        "SkillWeave",
+        "Spatial Memory",
+        "Long-Horizon"
+      ],
+      "src": "./assets/videos/skillweave-cup-memory.mp4",
+      "poster": "./assets/posters/skillweave-cup-memory.jpg",
+      "duration": 62.2,
+      "sizeMB": 10.8,
+      "speedBadge": "2× Speed",
+      "prompt": "Cover the blocks with cups from left to right, then uncover them in the target color order."
+    },
+    {
+      "id": "skillweave-object-sorting",
+      "category": "skillweave",
+      "title": "Multi-Category Produce & Object Sorting",
+      "description": "Coordinated bimanual picking and categorization of diverse tabletop objects onto designated target plates and containers.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Autonomous Policy",
+      "tags": [
+        "SkillWeave",
+        "Bimanual Coordination",
+        "Object Sorting"
+      ],
+      "src": "./assets/videos/skillweave-object-sorting.mp4",
+      "poster": "./assets/posters/skillweave-object-sorting.jpg",
+      "duration": 36.3,
+      "sizeMB": 6.62,
+      "speedBadge": "2× Speed",
+      "prompt": "Sort all tabletop items into their corresponding category containers."
+    },
+    {
+      "id": "skillweave-vlwam-ordered",
+      "category": "skillweave",
+      "title": "Hierarchical Spatial-Binding Cup Uncovering (VL-WAM)",
+      "description": "Real-time 1× execution demonstrating hierarchical visual-language spatial binding: covering red, blue, and green blocks and uncovering them in exact Red → Green → Blue order.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Hierarchical VL-WAM",
+      "tags": [
+        "VL-WAM",
+        "1× Real-Time",
+        "567 Control Steps"
+      ],
+      "src": "./assets/videos/skillweave-vlwam-ordered.mp4",
+      "poster": "./assets/posters/skillweave-vlwam-ordered.jpg",
+      "duration": 22.7,
+      "sizeMB": 1.25,
+      "speedBadge": "1× Real-Time",
+      "prompt": "Cover the blocks from left to right, then lift the cups in order: red, green, and blue."
+    },
+    {
+      "id": "pcga-drawer-opening",
+      "category": "pcga",
+      "title": "Articulated Drawer Opening",
+      "description": "Real-time autonomous grasp of a compact drawer handle followed by smooth prismatic pulling without jamming.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Autonomous Policy (PCGA)",
+      "tags": [
+        "PCGA",
+        "Articulated Object",
+        "1× Real-Time"
+      ],
+      "src": "./assets/videos/pcga-drawer-opening.mp4",
+      "poster": "./assets/posters/pcga-drawer-opening.jpg",
+      "duration": 24.5,
+      "sizeMB": 3.14,
+      "speedBadge": "1× Real-Time"
+    },
+    {
+      "id": "pcga-cube-pickup",
+      "category": "pcga",
+      "title": "Precision Elevated Cube Grasping",
+      "description": "Fine-grained approach, alignment, and precision grasp of a small green cube resting on an elevated pedestal plate.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Autonomous Policy (PCGA)",
+      "tags": [
+        "PCGA",
+        "Precision Grasp",
+        "1× Real-Time"
+      ],
+      "src": "./assets/videos/pcga-cube-pickup.mp4",
+      "poster": "./assets/posters/pcga-cube-pickup.jpg",
+      "duration": 48.8,
+      "sizeMB": 4.27,
+      "speedBadge": "1× Real-Time"
+    },
+    {
+      "id": "pcga-selective-transfer",
+      "category": "pcga",
+      "title": "Selective Fruit Transfer in Clutter",
+      "description": "Target-specific grasping of a strawberry amidst distractor fruits and accurate placement onto the target dish.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Autonomous Policy (PCGA)",
+      "tags": [
+        "PCGA",
+        "Cluttered Scene",
+        "1× Real-Time"
+      ],
+      "src": "./assets/videos/pcga-selective-transfer.mp4",
+      "poster": "./assets/posters/pcga-selective-transfer.jpg",
+      "duration": 30.7,
+      "sizeMB": 3.74,
+      "speedBadge": "1× Real-Time"
+    },
+    {
+      "id": "pcga-dualview-drawer",
+      "category": "pcga",
+      "title": "Synchronized Dual-View: Articulated Drawer Opening",
+      "description": "Time-synchronized third-person USB camera and egocentric head camera views during real-robot articulated drawer manipulation.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Dual-Cam Sync Rollout",
+      "tags": [
+        "PCGA",
+        "Dual-Camera Sync",
+        "2× Speed"
+      ],
+      "src": "./assets/videos/pcga-dualview-drawer.mp4",
+      "poster": "./assets/posters/pcga-dualview-drawer.jpg",
+      "duration": 42.5,
+      "sizeMB": 7.24,
+      "speedBadge": "2× Speed",
+      "secondarySrc": "./assets/videos/pcga-dualview-drawer-head.mp4",
+      "secondaryPoster": "./assets/posters/pcga-dualview-drawer-head.jpg",
+      "primaryLabel": "Third-Person Camera (USB)",
+      "secondaryLabel": "Egocentric Head Camera"
+    },
+    {
+      "id": "pcga-dualview-lime",
+      "category": "pcga",
+      "title": "Synchronized Dual-View: Multi-Fruit Selective Picking",
+      "description": "Synchronized external and egocentric views capturing selective picking of a green fruit amidst four tabletop objects into a plate.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Dual-Cam Sync Rollout",
+      "tags": [
+        "PCGA",
+        "Dual-Camera Sync",
+        "1.5× Speed"
+      ],
+      "src": "./assets/videos/pcga-dualview-lime.mp4",
+      "poster": "./assets/posters/pcga-dualview-lime.jpg",
+      "duration": 23.0,
+      "sizeMB": 4.41,
+      "speedBadge": "1.5× Speed",
+      "secondarySrc": "./assets/videos/pcga-dualview-lime-head.mp4",
+      "secondaryPoster": "./assets/posters/pcga-dualview-lime-head.jpg",
+      "primaryLabel": "Third-Person Camera (USB)",
+      "secondaryLabel": "Egocentric Head Camera"
+    },
+    {
+      "id": "pcga-dualview-mango",
+      "category": "pcga",
+      "title": "Synchronized Dual-View: Precision Produce Placement",
+      "description": "Synchronized dual-camera capture of grasp execution and placement of an elongated mango onto the target dish.",
+      "embodiment": "Bimanual Arms",
+      "paradigm": "Dual-Cam Sync Rollout",
+      "tags": [
+        "PCGA",
+        "Dual-Camera Sync",
+        "1.5× Speed"
+      ],
+      "src": "./assets/videos/pcga-dualview-mango.mp4",
+      "poster": "./assets/posters/pcga-dualview-mango.jpg",
+      "duration": 16.0,
+      "sizeMB": 3.19,
+      "speedBadge": "1.5× Speed",
+      "secondarySrc": "./assets/videos/pcga-dualview-mango-head.mp4",
+      "secondaryPoster": "./assets/posters/pcga-dualview-mango-head.jpg",
+      "primaryLabel": "Third-Person Camera (USB)",
+      "secondaryLabel": "Egocentric Head Camera"
+    },
+    {
+      "id": "teleop-cloth-folding",
+      "category": "teleop",
+      "title": "Bimanual Deformable Cloth Folding",
+      "description": "Low-latency leader-follower bimanual teleoperation executing coordinated dual-arm corners grasping and deformable towel folding.",
+      "embodiment": "Leader-Follower Dual Arms",
+      "paradigm": "Bimanual Teleoperation",
+      "tags": [
+        "Deformable Cloth",
+        "Leader-Follower",
+        "1× Real-Time"
+      ],
+      "src": "./assets/videos/teleop-cloth-folding.mp4",
+      "poster": "./assets/posters/teleop-cloth-folding.jpg",
+      "duration": 23.8,
+      "sizeMB": 4.62,
+      "speedBadge": "1× Real-Time"
+    },
+    {
+      "id": "teleop-bimanual-sorting",
+      "category": "teleop",
+      "title": "Coordinated Bimanual Produce Collection",
+      "description": "Simultaneous left- and right-arm leader-follower teleoperation picking scattered produce items and placing them into a central tray.",
+      "embodiment": "Leader-Follower Dual Arms",
+      "paradigm": "Bimanual Teleoperation",
+      "tags": [
+        "Bimanual Coordination",
+        "Leader-Follower",
+        "1× Real-Time"
+      ],
+      "src": "./assets/videos/teleop-bimanual-sorting.mp4",
+      "poster": "./assets/posters/teleop-bimanual-sorting.jpg",
+      "duration": 17.2,
+      "sizeMB": 3.42,
+      "speedBadge": "1× Real-Time"
+    },
+    {
+      "id": "workstation-coffee-coaster",
+      "category": "teleop",
+      "title": "Coffee Workstation: Multi-View Cup Grasp & Coaster Placement",
+      "description": "Remote coffee workstation manipulation guided by triple RGB-D camera streams and live URDF pose feedback to grasp a cup and place it onto the red coaster.",
+      "embodiment": "Piper-X Workstation Arm",
+      "paradigm": "Remote Web Workstation",
+      "tags": [
+        "Coffee Workstation",
+        "Triple-Cam + URDF",
+        "6× Speed"
+      ],
+      "src": "./assets/videos/workstation-coffee-coaster.mp4",
+      "poster": "./assets/posters/workstation-coffee-coaster.jpg",
+      "duration": 61.3,
+      "sizeMB": 4.62,
+      "speedBadge": "6× Speed"
+    },
+    {
+      "id": "workstation-espresso-loading",
+      "category": "teleop",
+      "title": "Coffee Workstation: Espresso Machine Cup Loading",
+      "description": "Precision cup transfer from the staging coaster onto the espresso machine drip tray directly beneath the brewing spout using multi-view visual feedback.",
+      "embodiment": "Piper-X Workstation Arm",
+      "paradigm": "Remote Web Workstation",
+      "tags": [
+        "Espresso Machine",
+        "Precision Placement",
+        "12× Speed"
+      ],
+      "src": "./assets/videos/workstation-espresso-loading.mp4",
+      "poster": "./assets/posters/workstation-espresso-loading.jpg",
+      "duration": 75.0,
+      "sizeMB": 7.41,
+      "speedBadge": "12× Speed"
+    },
+    {
+      "id": "skydive-pepper-pick-place",
+      "category": "skydive",
+      "title": "SkyDive Digital-Twin Control: Bell Pepper Pick & Place",
+      "description": "Interactive 3D digital-twin end-effector dragging with ghost target pose preview and live overhead/wrist camera feedback to grasp a red bell pepper and place it onto a plate.",
+      "embodiment": "6-DoF Arm + 3D Digital Twin",
+      "paradigm": "SkyDive Interactive Control",
+      "tags": [
+        "SkyDive",
+        "3D Gizmo Dragging",
+        "2.5× Speed"
+      ],
+      "src": "./assets/videos/skydive-pepper-pick-place.mp4",
+      "poster": "./assets/posters/skydive-pepper-pick-place.jpg",
+      "duration": 50.4,
+      "sizeMB": 1.59,
+      "speedBadge": "2.5× Speed"
+    },
+    {
+      "id": "skydive-cup-grasping",
+      "category": "skydive",
+      "title": "SkyDive Digital-Twin Control: Cup Grasping & Plate Placement",
+      "description": "Goal-pose interactive manipulation via the SkyDive web interface: aligning the gripper over a tabletop cup, executing collision-free motion, and transferring it onto the target dish.",
+      "embodiment": "6-DoF Arm + 3D Digital Twin",
+      "paradigm": "SkyDive Interactive Control",
+      "tags": [
+        "SkyDive",
+        "Goal-Pose Execution",
+        "3× Speed"
+      ],
+      "src": "./assets/videos/skydive-cup-grasping.mp4",
+      "poster": "./assets/posters/skydive-cup-grasping.jpg",
+      "duration": 74.7,
+      "sizeMB": 2.54,
+      "speedBadge": "3× Speed"
+    },
+    {
+      "id": "wheeled-autonomous-fruit-stow",
+      "category": "wheeled",
+      "title": "Long-Horizon Mobile Manipulation: Floor Fruit Collection & Shelf Stowing",
+      "description": "Room-scale autonomous mobile manipulation with closed-loop visual reasoning and depth mapping: navigating to collect four scattered fruits into a basket, then lifting and placing the loaded basket onto a multi-tier shelf.",
+      "embodiment": "Wheeled Bimanual Humanoid",
+      "paradigm": "Autonomous VLM + Mobile Policy",
+      "tags": [
+        "Room-Scale Navigation",
+        "Closed-Loop Verification",
+        "Long-Horizon"
+      ],
+      "src": "./assets/videos/wheeled-autonomous-fruit-stow.mp4",
+      "poster": "./assets/posters/wheeled-autonomous-fruit-stow.jpg",
+      "duration": 166.1,
+      "sizeMB": 13.08,
+      "speedBadge": "Accelerated Rollout",
+      "prompt": "Collect all scattered fruits from the floor into the basket, verify completion, and stow the basket onto the shelf."
+    },
+    {
+      "id": "wheeled-wholebody-teleop",
+      "category": "wheeled",
+      "title": "Wheeled Humanoid Real-Time Dual-Arm Motion Teleoperation",
+      "description": "Wearable motion-tracking interface driving synchronized, low-latency bimanual arm trajectories on the physical wheeled humanoid platform.",
+      "embodiment": "Wheeled Bimanual Humanoid",
+      "paradigm": "Wearable Motion Teleoperation",
+      "tags": [
+        "Whole-Body Coordination",
+        "Wearable Interface",
+        "1× Real-Time"
+      ],
+      "src": "./assets/videos/wheeled-wholebody-teleop.mp4",
+      "poster": "./assets/posters/wheeled-wholebody-teleop.jpg",
+      "duration": 27.8,
+      "sizeMB": 6.81,
+      "speedBadge": "1× Real-Time"
+    }
+  ]
+}
